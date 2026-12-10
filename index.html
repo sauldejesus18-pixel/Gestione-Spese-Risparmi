@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Gestisci entrate, spese, budget e obiettivi di risparmio.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Gestione Spese & Risparmi</title>
+<style>
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#172033;--muted:#758096;--line:#e7ebf1;--nav:#111b2c;--accent:#247a63;--accent2:#dff3eb;--red:#c94c58;--redbg:#fff0f1;--gold:#b77a20;--goldbg:#fff5e3;--blue:#4777c7;--shadow:0 10px 28px rgba(27,39,59,.06);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:var(--nav);color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;gap:12px;align-items:center;padding:0 10px}.brand-mark{width:42px;height:42px;border-radius:12px;object-fit:cover;display:block;flex:0 0 42px}.brand strong{display:block;font-size:15px}.brand small{color:#aab5c6}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#b9c3d2;text-align:left;padding:12px 13px;border-radius:11px;display:flex;gap:12px;align-items:center;font-weight:600}.nav button.active,.nav button:hover{background:#263449;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-note{margin-top:auto;color:#98a6ba;font-size:12px;padding:12px}.main{min-width:0;padding:28px clamp(16px,3vw,42px) 48px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:800}.topbar h1{font-size:27px;margin:4px 0 0;letter-spacing:-.7px}.top-actions{display:flex;gap:9px;align-items:center}.month-select{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 12px;color:var(--ink)}.btn{border:0;border-radius:11px;padding:10px 15px;font-weight:700;background:var(--accent);color:#fff;box-shadow:0 4px 10px #247a6320}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.danger{background:var(--red)}.btn.small{padding:7px 10px;font-size:13px}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;font-weight:650}.stat-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#f0f3f7;font-size:17px}.stat-value{font-size:27px;font-weight:800;letter-spacing:-.8px;margin:12px 0 4px;overflow-wrap:anywhere}.stat-foot{font-size:12px;color:var(--muted)}.positive{color:var(--accent)}.negative{color:var(--red)}.dashboard-grid{grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr)}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-title h2{font-size:16px;margin:0}.section-title p{margin:3px 0 0;color:var(--muted);font-size:12px}.bar-row{display:grid;grid-template-columns:105px 1fr 85px;gap:10px;align-items:center;margin:15px 0;font-size:13px}.bar-track,.progress{height:9px;border-radius:20px;background:#edf0f4;overflow:hidden}.bar-fill,.progress-fill{height:100%;border-radius:20px;background:var(--accent)}.bar-amount{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.goal-item{padding:13px 0;border-bottom:1px solid var(--line)}.goal-item:last-child{border:0}.goal-line{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:8px}.goal-line strong{font-weight:750}.muted{color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #f0f2f5;font-size:13px}tr:last-child td{border-bottom:0}.amount{font-weight:800;white-space:nowrap}.pill{display:inline-flex;padding:4px 8px;border-radius:30px;font-size:11px;font-weight:750;background:#f0f2f6;color:#5e6879}.pill.income{background:var(--accent2);color:#17634f}.pill.expense{background:var(--redbg);color:#b43e4b}.actions{display:flex;gap:6px}.icon-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;color:#667085}.empty{text-align:center;padding:30px 12px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:5px}.page{display:none}.page.active{display:block}.two-col{grid-template-columns:1fr 1fr}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#5e6879}.field input,.field select,.field textarea{width:100%;border:1px solid #dfe4eb;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #247a6315}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.modal-backdrop{position:fixed;inset:0;background:#11182780;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.open{display:flex}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;padding:22px;box-shadow:0 24px 70px #0003}.modal h2{margin:0 0 18px;font-size:20px}.budget-row{display:grid;grid-template-columns:1fr 120px 90px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.budget-row:last-child{border:0}.budget-row input{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px}.goal-card{display:grid;gap:12px}.goal-meta{display:flex;justify-content:space-between;gap:10px}.goal-actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:13px 15px;border-radius:12px;background:#eef5ff;color:#315b9b;font-size:13px;margin-bottom:16px}.notice.warn{background:var(--goldbg);color:#805714}.settings-grid{grid-template-columns:1fr 1fr}.file-btn{display:inline-flex;align-items:center;gap:8px}.mobile-nav{display:none}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.app{grid-template-columns:205px 1fr}.sidebar{padding:22px 11px}}
+@media(max-width:680px){.app{display:block;padding-bottom:72px}.sidebar{display:none}.main{padding:20px 14px 30px}.topbar{align-items:flex-start;flex-direction:column}.topbar h1{font-size:24px}.top-actions{width:100%;justify-content:space-between}.stats{gap:10px}.card{padding:15px;border-radius:15px}.stat-value{font-size:22px}.stat-head{font-size:12px}.stat-icon{width:30px;height:30px}.two-col,.settings-grid{grid-template-columns:1fr}.mobile-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #1720330b}.mobile-nav button{border:0;background:none;color:#8490a2;font-size:10px;display:grid;justify-items:center;gap:3px;padding:4px 1px}.mobile-nav button.active{color:var(--accent);font-weight:800}.mobile-nav span{font-size:18px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.budget-row{grid-template-columns:1fr 95px}.budget-row .budget-status{grid-column:1/-1}.bar-row{grid-template-columns:85px 1fr 70px;gap:7px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><img class="brand-mark" src="icon-192.png" alt="Logo Gestione Spese & Risparmi"><div><strong>Spese & Risparmi</strong><small>Il tuo controllo finanziario</small></div></div>
+ <nav class="nav" id="sideNav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span>Panoramica</button>
+  <button data-page="transactions"><span class="ico">⇄</span>Movimenti</button>
+  <button data-page="budgets"><span class="ico">◷</span>Budget</button>
+  <button data-page="goals"><span class="ico">◎</span>Obiettivi</button>
+  <button data-page="settings"><span class="ico">⚙</span>Impostazioni</button>
+ </nav>
+ <div class="side-note">I tuoi dati restano su questo dispositivo. Effettua periodicamente un backup.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div><div class="eyebrow">Finanze personali</div><h1 id="pageTitle">Panoramica</h1></div><div class="top-actions"><input class="month-select" id="monthPicker" type="month"><button class="btn" id="quickAdd">＋ Aggiungi</button></div></header>
+
+ <section class="page active" id="page-dashboard">
+  <div class="grid stats">
+   <article class="card"><div class="stat-head">Disponibilità del mese <span class="stat-icon">€</span></div><div class="stat-value" id="available">€ 0,00</div><div class="stat-foot" id="availableFoot">Entrate meno uscite</div></article>
+   <article class="card"><div class="stat-head">Entrate <span class="stat-icon">↗</span></div><div class="stat-value positive" id="incomeTotal">€ 0,00</div><div class="stat-foot">Nel mese selezionato</div></article>
+   <article class="card"><div class="stat-head">Uscite <span class="stat-icon">↘</span></div><div class="stat-value negative" id="expenseTotal">€ 0,00</div><div class="stat-foot">Nel mese selezionato</div></article>
+   <article class="card"><div class="stat-head">Risparmio accantonato <span class="stat-icon">◎</span></div><div class="stat-value" id="savedTotal">€ 0,00</div><div class="stat-foot" id="savedFoot">Nei tuoi obiettivi</div></article>
+  </div>
+  <div class="grid dashboard-grid">
+   <article class="card"><div class="section-title"><div><h2>Spese per categoria</h2><p>Ripartizione delle uscite del mese</p></div></div><div id="categoryBars"></div></article>
+   <article class="card"><div class="section-title"><div><h2>Il tuo piano del mese</h2><p>Riepilogo delle disponibilità</p></div></div><div id="planSummary"></div></article>
+   <article class="card"><div class="section-title"><div><h2>Movimenti recenti</h2><p>Ultime registrazioni del mese</p></div><button class="btn secondary small" data-go="transactions">Vedi tutti</button></div><div id="recentTable"></div></article>
+   <article class="card"><div class="section-title"><div><h2>Obiettivi di risparmio</h2><p>Avanzamento dei tuoi progetti</p></div><button class="btn secondary small" data-go="goals">Gestisci</button></div><div id="goalPreview"></div></article>
+  </div>
+ </section>
+
+ <section class="page" id="page-transactions">
+  <div class="card">
+   <div class="section-title"><div><h2>Registro movimenti</h2><p>Registra e consulta entrate e uscite</p></div><button class="btn" id="addMovement">＋ Nuovo movimento</button></div>
+   <div class="form-grid" style="margin-bottom:16px">
+    <div class="field"><label for="filterType">Tipo movimento</label><select id="filterType"><option value="all">Tutti</option><option value="expense">Uscite</option><option value="income">Entrate</option></select></div>
+    <div class="field"><label for="filterSearch">Cerca descrizione o categoria</label><input id="filterSearch" placeholder="Es. supermercato"></div>
+   </div>
+   <div id="transactionsTable" class="table-wrap"></div>
+  </div>
+ </section>
+
+ <section class="page" id="page-budgets">
+  <div class="notice">Imposta un limite mensile per ogni categoria. Il riepilogo confronta il budget con le spese effettivamente registrate.</div>
+  <div class="card"><div class="section-title"><div><h2>Budget mensili</h2><p>Modifica i limiti e controlla quanto resta</p></div><button class="btn" id="saveBudgets">Salva budget</button></div><div id="budgetEditor"></div></div>
+ </section>
+
+ <section class="page" id="page-goals">
+  <div class="grid two-col" style="margin-bottom:16px">
+   <article class="card"><div class="stat-head">Totale obiettivi <span class="stat-icon">◎</span></div><div class="stat-value" id="goalTotal">€ 0,00</div><div class="stat-foot">Somma degli importi obiettivo</div></article>
+   <article class="card"><div class="stat-head">Già accantonato <span class="stat-icon">✓</span></div><div class="stat-value positive" id="goalSaved">€ 0,00</div><div class="stat-foot">Somma dei contributi registrati</div></article>
+  </div>
+  <div class="card"><div class="section-title"><div><h2>I miei obiettivi</h2><p>Crea traguardi e aggiungi accantonamenti</p></div><button class="btn" id="addGoal">＋ Nuovo obiettivo</button></div><div id="goalsList"></div></div>
+ </section>
+
+ <section class="page" id="page-settings">
+  <div class="grid settings-grid">
+   <article class="card"><div class="section-title"><div><h2>Impostazioni stipendio</h2><p>La tua entrata mensile di riferimento</p></div></div>
+    <div class="form-grid">
+     <div class="field full"><label for="salary">Stipendio netto mensile (€)</label><input id="salary" type="number" min="0" step=".01" placeholder="Es. 2060"></div>
+     <div class="field full"><label for="payday">Giorno previsto di accredito</label><input id="payday" type="number" min="1" max="31" placeholder="Es. 10"></div>
+    </div><div class="form-actions"><button class="btn" id="saveSettings">Salva impostazioni</button></div>
+   </article>
+   <article class="card"><div class="section-title"><div><h2>Backup e dati</h2><p>Proteggi le informazioni salvate</p></div></div>
+    <p class="muted" style="font-size:13px">Esporta un backup completo in formato JSON. Potrai importarlo su questo o su un altro dispositivo.</p>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin:15px 0"><button class="btn" id="exportJson">Esporta backup</button><button class="btn secondary" id="importJsonBtn">Importa backup</button><input id="importJson" type="file" accept=".json,application/json" hidden></div>
+    <button class="btn secondary" id="exportCsv">Esporta movimenti CSV</button>
+    <p class="muted" style="font-size:12px;margin-top:16px">I dati sono memorizzati localmente nel browser. Se cancelli i dati del browser o cambi dispositivo, usa prima il backup.</p>
+   </article>
+   <article class="card"><div class="section-title"><div><h2>Metodo di risparmio</h2><p>Indicazione automatica mensile</p></div></div>
+    <div class="field"><label for="savingRate">Percentuale suggerita da risparmiare</label><input id="savingRate" type="number" min="0" max="100" step="1"></div>
+    <p class="muted" style="font-size:12px">La percentuale è un obiettivo indicativo calcolato sulle entrate, non un trasferimento reale di denaro.</p><div class="form-actions"><button class="btn" id="saveRate">Salva percentuale</button></div>
+   </article>
+   <article class="card"><div class="section-title"><div><h2>Gestione dati</h2></div></div><div class="notice warn">L'operazione seguente cancella tutti i movimenti, budget e obiettivi da questo dispositivo.</div><button class="btn danger" id="resetData">Azzera tutti i dati</button></article>
+  </div>
+ </section>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav">
+ <button class="active" data-page="dashboard"><span>▦</span>Home</button><button data-page="transactions"><span>⇄</span>Movimenti</button><button data-page="budgets"><span>◷</span>Budget</button><button data-page="goals"><span>◎</span>Obiettivi</button><button data-page="settings"><span>⚙</span>Altro</button>
+</nav>
+
+<div class="modal-backdrop" id="movementModal"><div class="modal"><h2 id="movementModalTitle">Nuovo movimento</h2><form id="movementForm">
+ <input type="hidden" id="movementId">
+ <div class="form-grid">
+  <div class="field"><label for="mType">Tipo</label><select id="mType"><option value="expense">Uscita</option><option value="income">Entrata</option></select></div>
+  <div class="field"><label for="mAmount">Importo (€)</label><input id="mAmount" type="number" min=".01" step=".01" required></div>
+  <div class="field"><label for="mDate">Data</label><input id="mDate" type="date" required></div>
+  <div class="field"><label for="mCategory">Categoria</label><select id="mCategory"></select></div>
+  <div class="field full"><label for="mDescription">Descrizione</label><input id="mDescription" maxlength="90" placeholder="Es. spesa supermercato" required></div>
+  <div class="field full"><label for="mNotes">Note (facoltative)</label><textarea id="mNotes" rows="2"></textarea></div>
+ </div><div class="form-actions"><button type="button" class="btn secondary" data-close="movementModal">Annulla</button><button class="btn" type="submit">Salva movimento</button></div>
+ </form></div></div>
+
+<div class="modal-backdrop" id="goalModal"><div class="modal"><h2 id="goalModalTitle">Nuovo obiettivo</h2><form id="goalForm"><input type="hidden" id="goalId">
+ <div class="form-grid"><div class="field full"><label for="gName">Nome obiettivo</label><input id="gName" required maxlength="60" placeholder="Es. Fondo emergenza"></div>
+ <div class="field"><label for="gTarget">Importo desiderato (€)</label><input id="gTarget" type="number" min=".01" step=".01" required></div>
+ <div class="field"><label for="gDate">Data obiettivo</label><input id="gDate" type="date"></div>
+ <div class="field full"><label for="gNotes">Note</label><input id="gNotes" maxlength="100"></div></div>
+ <div class="form-actions"><button type="button" class="btn secondary" data-close="goalModal">Annulla</button><button class="btn">Salva obiettivo</button></div>
+ </form></div></div>
+<div class="modal-backdrop" id="contributeModal"><div class="modal"><h2>Aggiungi al risparmio</h2><form id="contributeForm"><input type="hidden" id="contributeId"><div class="field"><label for="contributeAmount">Importo da accantonare (€)</label><input id="contributeAmount" type="number" min=".01" step=".01" required></div><div class="field" style="margin-top:12px"><label for="contributeDate">Data</label><input id="contributeDate" type="date" required></div><div class="form-actions"><button type="button" class="btn secondary" data-close="contributeModal">Annulla</button><button class="btn">Registra accantonamento</button></div></form></div></div>
+<div class="modal-backdrop" id="confirmModal"><div class="modal"><h2>Conferma operazione</h2><p id="confirmText"></p><div class="form-actions"><button class="btn secondary" data-close="confirmModal">Annulla</button><button class="btn danger" id="confirmYes">Conferma</button></div></div></div>
+<div id="toast" style="position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:11px 16px;border-radius:12px;box-shadow:0 8px 25px #0002;display:none;z-index:40;font-size:13px"></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const today=()=>new Date().toISOString().slice(0,10);
+const currentMonth=()=>today().slice(0,7);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const categories={expense:['Casa','Bollette','Alimentari','Trasporti','Auto','Salute','Ristoranti','Shopping','Abbonamenti','Tempo libero','Viaggi','Lavoro','Altro'],income:['Stipendio','Rimborsi','Extra','Regali','Altro']};
+const defaultData=()=>({version:1,settings:{salary:0,payday:10,savingRate:20},transactions:[],budgets:{},goals:[]});
+let data=loadData(),selectedMonth=currentMonth(),confirmAction=null;
+function loadData(){try{return {...defaultData(),...JSON.parse(localStorage.getItem('gsr-data')||'{}')}}catch(e){return defaultData()}}
+function save(){localStorage.setItem('gsr-data',JSON.stringify(data));render()}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2600)}
+function monthTx(){return data.transactions.filter(t=>t.date?.slice(0,7)===selectedMonth)}
+function sums(list){return list.reduce((a,t)=>{a[t.type]=(a[t.type]||0)+Number(t.amount);return a},{income:0,expense:0})}
+function savedTotal(){return data.goals.reduce((s,g)=>s+g.contributions.reduce((a,c)=>a+Number(c.amount),0),0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('pageTitle').textContent=({dashboard:'Panoramica',transactions:'Movimenti',budgets:'Budget',goals:'Obiettivi',settings:'Impostazioni'})[name];}
+function fillCategories(){const type=$('mType').value,opts=categories[type];$('mCategory').innerHTML=opts.map(c=>`<option>${c}</option>`).join('')}
+function openModal(id){$(id).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+function ask(text,fn){$('confirmText').textContent=text;confirmAction=fn;openModal('confirmModal')}
+function render(){
+ $('monthPicker').value=selectedMonth;
+ const tx=monthTx(),s=sums(tx),available=s.income-s.expense;
+ $('incomeTotal').textContent=money(s.income);$('expenseTotal').textContent=money(s.expense);$('available').textContent=money(available);$('available').className='stat-value '+(available>=0?'positive':'negative');
+ $('availableFoot').textContent=available>=0?'Disponibilità prima degli accantonamenti':'Le uscite superano le entrate';
+ const monthSaved=data.goals.reduce((a,g)=>a+g.contributions.filter(c=>c.date?.slice(0,7)===selectedMonth).reduce((x,c)=>x+Number(c.amount),0),0);
+ $('savedTotal').textContent=money(monthSaved);$('savedFoot').textContent='Accantonamenti nel mese selezionato';
+ renderBars(tx);renderPlan(s,available);renderRecent(tx);renderGoalPreview();renderTransactions();renderBudgets();renderGoals();
+ $('salary').value=data.settings.salary||'';$('payday').value=data.settings.payday||'';$('savingRate').value=data.settings.savingRate??20;
+}
+function renderBars(tx){const expenses=tx.filter(t=>t.type==='expense'),tot=sums(expenses).expense,by={};expenses.forEach(t=>by[t.category]=(by[t.category]||0)+Number(t.amount));const sorted=Object.entries(by).sort((a,b)=>b[1]-a[1]);$('categoryBars').innerHTML=sorted.length?sorted.map(([c,v])=>`<div class="bar-row"><span>${esc(c)}</span><div class="bar-track"><div class="bar-fill" style="width:${tot?Math.min(100,v/tot*100):0}%"></div></div><span class="bar-amount">${money(v)}</span></div>`).join(''):'<div class="empty">Nessuna spesa registrata in questo mese.</div>'}
+function renderPlan(s,available){const target=s.income*Number(data.settings.savingRate||0)/100;const spent=s.expense;const remain=available-target;$('planSummary').innerHTML=`<div class="goal-item"><div class="goal-line"><span class="muted">Stipendio di riferimento</span><strong>${money(data.settings.salary)}</strong></div><div class="goal-line"><span class="muted">Entrate registrate</span><strong>${money(s.income)}</strong></div></div><div class="goal-item"><div class="goal-line"><span class="muted">Budget speso</span><strong>${money(spent)}</strong></div><div class="progress"><div class="progress-fill" style="width:${s.income?Math.min(100,spent/s.income*100):0}%;background:var(--red)"></div></div></div><div class="goal-item"><div class="goal-line"><span class="muted">Risparmio suggerito (${data.settings.savingRate}%)</span><strong>${money(target)}</strong></div><div class="goal-line"><span class="muted">Disponibile dopo il target</span><strong class="${remain>=0?'positive':'negative'}">${money(remain)}</strong></div></div><p class="muted" style="font-size:11px;margin:12px 0 0">Il suggerimento è una stima. Registra lo stipendio tra le entrate per un calcolo preciso.</p>`}
+function tableHtml(list){if(!list.length)return '<div class="empty"><b>Nessun movimento</b>Prova ad aggiungere la prima entrata o uscita.</div>';return `<table><thead><tr><th>Data</th><th>Descrizione</th><th>Categoria</th><th>Tipo</th><th style="text-align:right">Importo</th><th></th></tr></thead><tbody>${list.map(t=>`<tr><td>${new Date(t.date+'T12:00:00').toLocaleDateString('it-IT')}</td><td><strong>${esc(t.description)}</strong>${t.notes?`<div class="muted">${esc(t.notes)}</div>`:''}</td><td>${esc(t.category)}</td><td><span class="pill ${t.type}">${t.type==='income'?'Entrata':'Uscita'}</span></td><td class="amount" style="text-align:right;color:${t.type==='income'?'var(--accent)':'var(--red)'}">${t.type==='income'?'+':'−'} ${money(t.amount)}</td><td><div class="actions"><button class="icon-btn" data-edit="${t.id}" aria-label="Modifica">✎</button><button class="icon-btn" data-delete="${t.id}" aria-label="Elimina">×</button></div></td></tr>`).join('')}</tbody></table>`}
+function renderRecent(tx){$('recentTable').innerHTML=tableHtml([...tx].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5))}
+function renderTransactions(){let list=monthTx();const type=$('filterType').value,search=$('filterSearch').value.toLowerCase();if(type!=='all')list=list.filter(t=>t.type===type);if(search)list=list.filter(t=>(t.description+' '+t.category).toLowerCase().includes(search));list.sort((a,b)=>b.date.localeCompare(a.date));$('transactionsTable').innerHTML=tableHtml(list)}
+function renderBudgets(){const tx=monthTx().filter(t=>t.type==='expense'),spent={};tx.forEach(t=>spent[t.category]=(spent[t.category]||0)+Number(t.amount));$('budgetEditor').innerHTML=categories.expense.map(c=>{const limit=Number(data.budgets[c]||0),used=spent[c]||0,pct=limit?used/limit*100:0;return `<div class="budget-row"><div><strong>${esc(c)}</strong><div class="muted" style="font-size:11px">${money(used)} spesi</div></div><input type="number" min="0" step=".01" data-budget="${esc(c)}" value="${limit||''}" placeholder="Limite €"><div class="budget-status"><div style="font-size:12px;text-align:right;font-weight:700;color:${limit&&used>limit?'var(--red)':'var(--muted)'}">${limit?Math.round(pct)+'%':'Non impostato'}</div><div class="progress"><div class="progress-fill" style="width:${Math.min(100,pct)}%;background:${used>limit&&limit?'var(--red)':'var(--accent)'}"></div></div></div></div>`}).join('')}
+function renderGoals(){const goals=data.goals;$('goalTotal').textContent=money(goals.reduce((s,g)=>s+Number(g.target),0));$('goalSaved').textContent=money(savedTotal());$('goalsList').innerHTML=goals.length?`<div class="grid two-col">${goals.map(g=>{const saved=g.contributions.reduce((s,c)=>s+Number(c.amount),0),pct=Math.min(100,saved/Number(g.target)*100);return `<article class="card goal-card"><div class="goal-meta"><div><strong>${esc(g.name)}</strong><div class="muted" style="font-size:12px">${g.date?'Entro il '+new Date(g.date+'T12:00:00').toLocaleDateString('it-IT'):'Senza scadenza'}</div></div><button class="icon-btn" data-goal-edit="${g.id}">✎</button></div><div class="goal-meta"><strong>${money(saved)}</strong><span class="muted">di ${money(g.target)}</span></div><div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div><div class="goal-meta muted" style="font-size:12px"><span>${pct.toFixed(0)}% completato</span><span>Mancano ${money(Math.max(0,g.target-saved))}</span></div>${g.notes?`<div class="muted" style="font-size:12px">${esc(g.notes)}</div>`:''}<div class="goal-actions"><button class="btn small" data-contribute="${g.id}">＋ Accantona</button><button class="btn secondary small" data-goal-delete="${g.id}">Elimina</button></div></article>`}).join('')}</div>`:'<div class="empty"><b>Nessun obiettivo creato</b>Crea il tuo primo obiettivo di risparmio.'}
+function renderGoalPreview(){const goals=data.goals.slice(0,4);$('goalPreview').innerHTML=goals.length?goals.map(g=>{const saved=g.contributions.reduce((s,c)=>s+Number(c.amount),0),pct=Math.min(100,saved/g.target*100);return `<div class="goal-item"><div class="goal-line"><strong>${esc(g.name)}</strong><span>${money(saved)} / ${money(g.target)}</span></div><div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div></div>`}).join(''):'<div class="empty">Crea un obiettivo per iniziare a risparmiare.</div>'}
+function editMovement(id){const t=data.transactions.find(x=>x.id===id);if(!t)return;$('movementModalTitle').textContent='Modifica movimento';$('movementId').value=t.id;$('mType').value=t.type;fillCategories();$('mAmount').value=t.amount;$('mDate').value=t.date;$('mCategory').value=t.category;$('mDescription').value=t.description;$('mNotes').value=t.notes||'';openModal('movementModal')}
+function newMovement(){ $('movementModalTitle').textContent='Nuovo movimento';$('movementForm').reset();$('movementId').value='';$('mDate').value=today();$('mType').value='expense';fillCategories();openModal('movementModal')}
+function editGoal(id){const g=data.goals.find(x=>x.id===id);if(!g)return;$('goalModalTitle').textContent='Modifica obiettivo';$('goalId').value=id;$('gName').value=g.name;$('gTarget').value=g.target;$('gDate').value=g.date||'';$('gNotes').value=g.notes||'';openModal('goalModal')}
+function newGoal(){$('goalForm').reset();$('goalId').value='';$('goalModalTitle').textContent='Nuovo obiettivo';openModal('goalModal')}
+document.addEventListener('click',e=>{
+ const page=e.target.closest('[data-page]');if(page)setPage(page.dataset.page);
+ const go=e.target.closest('[data-go]');if(go)setPage(go.dataset.go);
+ const close=e.target.closest('[data-close]');if(close)closeModal(close.dataset.close);
+ const edit=e.target.closest('[data-edit]');if(edit)editMovement(edit.dataset.edit);
+ const del=e.target.closest('[data-delete]');if(del)ask('Vuoi eliminare questo movimento?',()=>{data.transactions=data.transactions.filter(t=>t.id!==del.dataset.delete);save();toast('Movimento eliminato')});
+ const ge=e.target.closest('[data-goal-edit]');if(ge)editGoal(ge.dataset.goalEdit);
+ const gd=e.target.closest('[data-goal-delete]');if(gd)ask('Vuoi eliminare questo obiettivo e i relativi accantonamenti?',()=>{data.goals=data.goals.filter(g=>g.id!==gd.dataset.goalDelete);save();toast('Obiettivo eliminato')});
+ const co=e.target.closest('[data-contribute]');if(co){$('contributeId').value=co.dataset.contribute;$('contributeForm').reset();$('contributeDate').value=today();openModal('contributeModal')}
+});
+$('mType').addEventListener('change',fillCategories);$('monthPicker').addEventListener('change',e=>{selectedMonth=e.target.value||currentMonth();render()});
+$('quickAdd').onclick=newMovement;$('addMovement').onclick=newMovement;$('addGoal').onclick=newGoal;
+$('filterType').onchange=renderTransactions;$('filterSearch').oninput=renderTransactions;
+$('movementForm').onsubmit=e=>{e.preventDefault();const id=$('movementId').value;const item={id:id||uid(),type:$('mType').value,amount:Number($('mAmount').value),date:$('mDate').value,category:$('mCategory').value,description:$('mDescription').value.trim(),notes:$('mNotes').value.trim()};if(!item.amount||item.amount<=0)return toast('Inserisci un importo valido');if(id)data.transactions=data.transactions.map(t=>t.id===id?item:t);else data.transactions.push(item);closeModal('movementModal');save();toast('Movimento salvato')};
+$('goalForm').onsubmit=e=>{e.preventDefault();const id=$('goalId').value,old=data.goals.find(g=>g.id===id);const g={id:id||uid(),name:$('gName').value.trim(),target:Number($('gTarget').value),date:$('gDate').value,notes:$('gNotes').value.trim(),contributions:old?.contributions||[]};if(g.target<=0)return toast('Inserisci un obiettivo valido');if(id)data.goals=data.goals.map(x=>x.id===id?g:x);else data.goals.push(g);closeModal('goalModal');save();toast('Obiettivo salvato')};
+$('contributeForm').onsubmit=e=>{e.preventDefault();const g=data.goals.find(x=>x.id===$('contributeId').value),amount=Number($('contributeAmount').value);if(!g||amount<=0)return toast('Controlla l’importo');g.contributions.push({id:uid(),amount,date:$('contributeDate').value});closeModal('contributeModal');save();toast('Accantonamento registrato')};
+$('saveBudgets').onclick=()=>{document.querySelectorAll('[data-budget]').forEach(i=>{const v=Number(i.value);if(v>0)data.budgets[i.dataset.budget]=v;else delete data.budgets[i.dataset.budget]});save();toast('Budget aggiornati')};
+$('saveSettings').onclick=()=>{data.settings.salary=Math.max(0,Number($('salary').value));data.settings.payday=Math.min(31,Math.max(1,Number($('payday').value)||10));save();toast('Impostazioni salvate')};
+$('saveRate').onclick=()=>{data.settings.savingRate=Math.min(100,Math.max(0,Number($('savingRate').value)));save();toast('Percentuale aggiornata')};
+$('confirmYes').onclick=()=>{if(confirmAction)confirmAction();confirmAction=null;closeModal('confirmModal')};
+$('resetData').onclick=()=>ask('Sei sicuro? Tutti i dati salvati in questa app verranno cancellati in modo permanente.',()=>{data=defaultData();save();toast('Dati azzerati')});
+function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('exportJson').onclick=()=>download('backup-spese-risparmi-'+today()+'.json',JSON.stringify(data,null,2),'application/json');
+$('importJsonBtn').onclick=()=>$('importJson').click();
+$('importJson').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!Array.isArray(parsed.transactions)||!Array.isArray(parsed.goals)||!parsed.settings)throw Error();ask('Importare questo backup? I dati attuali verranno sostituiti.',()=>{data={...defaultData(),...parsed};save();toast('Backup importato')})}catch(err){toast('File non valido o backup non riconosciuto')}e.target.value=''};
+$('exportCsv').onclick=()=>{const rows=[['Data','Tipo','Categoria','Descrizione','Importo','Note'],...data.transactions.map(t=>[t.date,t.type,t.category,t.description,String(t.amount).replace('.',','),t.notes||''])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');download('movimenti-spese-risparmi.csv',csv,'text/csv;charset=utf-8')};
+document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+$('monthPicker').value=selectedMonth;fillCategories();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body></html>
