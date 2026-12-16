@@ -30,3 +30,13 @@ I dati sono salvati nel `localStorage` del browser sul dispositivo. Non vengono 
 
 ## Nota contabile
 Il valore "disponibilità" è calcolato come entrate registrate meno uscite registrate nel mese selezionato. Gli accantonamenti agli obiettivi sono tracciati separatamente e non vengono sottratti una seconda volta dalle spese. Lo stipendio nelle impostazioni è un riferimento: per aggiornare i totali del mese, registra anche l'entrata stipendio nel registro movimenti.
+
+
+## Aggiornamento funzionalità
+
+- Categorie di entrata e uscita personalizzabili; rinomina aggiorna i movimenti e i budget collegati.
+- Eliminazione categoria con riassegnazione dei movimenti a una categoria esistente.
+- Suggerimento mensile automatico per ogni obiettivo, in base alla scadenza oppure alla percentuale di risparmio.
+- Piano di risparmio in dashboard con target, accantonato effettivo e avanzamento mensile.
+- Blocco del pull-to-refresh verticale e barra di navigazione inferiore fissa su mobile.
+- Migrazione automatica dei dati precedenti e mantenimento del backup JSON.
